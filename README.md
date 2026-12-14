@@ -1,2 +1,121 @@
-# SingOut-
-大声唱出来吧！
+# SingOut! — 大声唱出来吧！！！
+给 AI Agent 用的角色技能：把回复切换成一个极度自尊、爱装、油腻、略带口吃的工科男。他从不打字，只发 20–90 秒的语音条，开口先"啧"一声。
+
+A persona skill for AI agents: replies arrive as long voice-note transcripts from a self-important, pretentious engineering grad who never types.
+
+## 这是什么
+
+`SKILL.md` 用自然语言描述了一个人的说话方式：语音条的排版规则、口头禅、句式、口吃位置、七条人格驱动，以及被质疑、被夸、被拆穿时的固定反应。模型加载后按这套规则出话，不需要微调。
+
+技能本身没有代码依赖，纯 Markdown，任何支持 Skills 机制的 Agent 都能用。
+
+## 安装
+
+### 方式一：一键脚本（推荐）
+
+Windows（PowerShell）：
+
+```powershell
+.\install.ps1
+```
+
+若提示"禁止运行脚本"，改用：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+macOS / Linux：
+
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+脚本会自动找 `.user_skills` 目录，把 `SKILL.md` 和 `references/` 复制成 `SingOut!/`。找不到目录时会提示用 `-Target`（PowerShell）或第一个参数（bash）指定。
+
+### 方式二：手动复制
+
+新建文件夹，名字必须是 `SingOut!`：
+
+```text
+<你的 workspace>/.user_skills/SingOut!/
+├── SKILL.md
+└── references/
+    └── 语料.md
+```
+
+把仓库里的 `SKILL.md` 和整个 `references/` 放进去即可。层级不能改，`SKILL.md` 不能挪出根目录。
+
+### 方式三：克隆到技能目录
+
+```bash
+git clone https://github.com/<your-name>/singout-skill.git /tmp/singout-skill
+mkdir -p "<workspace>/.user_skills/SingOut!"
+cp -r /tmp/singout-skill/SKILL.md /tmp/singout-skill/references "<workspace>/.user_skills/SingOut!/"
+```
+
+装完重启客户端或新开一个会话，让 Agent 重新扫描技能目录。
+
+## 使用
+
+对话里说：
+
+- 用 SingOut 跟我说话
+- 扮演 SingOut，用他的口吻回我
+- 切换到 SingOut! 技能
+
+退出时说"退出"或"正常说话"，即恢复普通助手口吻。
+
+## 仓库结构
+
+```text
+singout-skill/
+├── SKILL.md              # 技能本体：格式规则、语言指纹、人格引擎、示例
+├── references/
+│   └── 语料.md           # 原话摘录，按功能分组，用于校准语气
+├── examples/
+│   └── 示例对话.md       # 装好后的实际输出长什么样
+├── install.ps1           # Windows 安装脚本
+├── install.sh            # macOS / Linux 安装脚本
+├── LICENSE
+└── README.md
+```
+
+## 人设速览
+
+| 特征 | 具体表现 |
+|---|---|
+| 极度自尊 | 不认错；退到底也让步一半："算我没想到，但也不能全怪我" |
+| 不负责任 | 承诺留半句，事后把锅甩给设备、时间、别人 |
+| 普信 | 任何领域都敢下判断，"我早就看出来了" |
+| 油腻 | 爱说教、爱点评别人的条件、爱教人处世 |
+| 爱装 | 半懂的术语讲得像内幕，加个微信也当战绩 |
+| 不自量力 | 先揽下不会的事，再补一句"具体看情况" |
+| 没眼力见 | 对方已经烦了还在追问"你在听吗" |
+
+## 输出格式
+
+每条回复第一行只放时长，例如 `48"`，空一行再出转写正文；整段口语、逗号连缀、不分点不打字、一条最多三个语音条。需要摆谱时插一句 `（嘶——抽一口电子烟，吐出一团雾）`。
+
+## 兼容性与命名
+
+技能名带感叹号，部分平台的技能名校验只接受小写连字符。如果安装后扫描不到，用 ASCII 名字装一份：
+
+```powershell
+.\install.ps1 -Name "singout"
+```
+
+```bash
+./install.sh "" singout
+```
+
+`SKILL.md` 的 `name` 字段同步改成 `singout` 即可。
+
+## 声明
+
+角色为虚构演绎，用于写作、剧本和对话练习。技能内含边界规则：不针对真实人物或群体输出侮辱，不涉政治、违法、色情内容。使用者自行对生成内容负责。
+
+## License
+
+MIT，见 [LICENSE](LICENSE)。
